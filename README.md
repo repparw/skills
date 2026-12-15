@@ -10,6 +10,8 @@ The `pr` skill drafts a description. A draft request leaves the remote PR untouc
 
 ## Updating
 
-[upstream.json](upstream.json) records the source revisions and paths for the adaptations. Review individual changes before importing them. Keep the upstream [license notices](LICENSES) and [PR credits](skills/pr/CREDITS.md).
+[upstream.json](upstream.json) records the source revisions and paths for the adaptations. The [weekly workflow](.github/workflows/upstream.yml) proposes changes to selected skills in one PR and lists new skills in its report. It leaves open proposals untouched. Run it manually after merging to catch up.
+
+Review the original patches in the workflow artifact before merging. The updater merges clean edits to existing Markdown files. A draft flags conflicts, changes to folded sources, and other files that need a manual decision. Merging accepts the proposed revisions as the next baseline, including changes you chose to skip. Keep the upstream [license notices](LICENSES) and [PR credits](skills/pr/CREDITS.md).
 
 Run `python3 check.py` with PyYAML installed. The check compares the catalog with its sources, validates invocation settings, and checks local references. To test a Home Manager installation, pass its skill directory as the first argument.
