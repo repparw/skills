@@ -1,0 +1,55 @@
+{
+  "mattpocock/skills": {
+    "revision": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+    "license": "LICENSES/mattpocock.txt",
+    "paths": {
+      "diagnosing-bugs": "skills/engineering/diagnosing-bugs",
+      "pr": "skills/engineering/pr",
+      "retro": "skills/engineering/retro",
+      "writing-for-agents": "skills/productivity/writing-for-agents"
+    }
+  },
+  "cursor/plugins": {
+    "revision": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+    "license": "LICENSES/cursor-team-kit.txt",
+    "paths": {
+      "control-ui": "cursor-team-kit/skills/control-ui"
+    }
+  },
+  "chhoumann/t3-pstack": {
+    "revision": "59047b70c1073f0d314e59bcce02560215312130",
+    "license": "LICENSES/t3-pstack.txt",
+    "base": "plugins/pstack/skills",
+    "paths": {
+      "benchmark-checklist": "benchmark-checklist",
+      "bro": "bro",
+      "create-verification-skill": "create-verification-skill",
+      "deslop": "deslop",
+      "maintain-verification-skill": "maintain-verification-skill",
+      "poteto-mode": "poteto-mode",
+      "recall": "recall",
+      "tdd": "tdd",
+      "technical-writing": "technical-writing",
+      "typescript-best-practices": "typescript-best-practices",
+      "unslop": "unslop"
+    },
+    "additional": {
+      "recall": [
+        "ketchup"
+      ],
+      "poteto-mode": [
+        "principle-attack-the-premise",
+        "principle-explain-the-number",
+        "principle-fix-root-causes",
+        "principle-model-the-domain",
+        "principle-prove-it-works",
+        "principle-sequence-verifiable-units",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ]
+    },
+    "licenseOverrides": {
+      "deslop": "LICENSES/cursor-team-kit.txt"
+    }
+  }
+}
