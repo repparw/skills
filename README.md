@@ -2,6 +2,8 @@
 
 I use these skills in T3 Code with Codex, OpenCode and Antigravity. [My Nix configuration](https://github.com/repparw/nix/blob/main/modules/aspects/ai/skills.nix) pins this repository and links each directory under [skills](skills) into `~/.agents/skills/`. To install one independently, copy its whole directory, including any references, scripts and provider settings.
 
+The [base instructions](instructions/base.md) apply across projects. Codex and OpenCode also use the [communication rules](instructions/communication.md).
+
 ## Choosing a skill
 
 - **Design and review.** Use `architect` to compare designs and prototype a disputed assumption. Use `review` for standard, adversarial or council review. Ask for cleanup explicitly to use its deslop playbook.
