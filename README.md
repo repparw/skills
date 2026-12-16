@@ -4,9 +4,11 @@ I use these skills in T3 Code with Codex, OpenCode and Antigravity. [My Nix conf
 
 ## Choosing a skill
 
-Use `poteto-mode` to opt into extra engineering checks for a task. It loads references as needed. There is no session hook. Use `recall` to catch up without changing anything, `retro` to identify improvements, and `bro` for a plain-language restatement.
-
-The `pr` skill drafts a description. A draft request leaves the remote PR untouched. Verification skills belong in the project that owns the behavior. This collection includes the tools to create and maintain them.
+- **Design and review.** Use `architect` to compare designs and prototype a disputed assumption. Use `review` for standard, adversarial or council review. Ask for cleanup explicitly to use its deslop playbook.
+- **Verification.** Use `diagnosing-bugs`, `tdd`, `control-ui`, `benchmark-checklist` or `typescript-best-practices` for focused work. Use `codify` to enforce an invariant or create or update a project verification skill.
+- **Continuity.** Use `recall` to catch up, `show-me-your-work` for a local decision trail and `retro` to find recurring friction.
+- **Writing.** Use `pr` to draft a PR body, `unslop` for human-facing technical prose, `writing-for-agents` for agent instructions and `bro` for a plain-language restatement.
+- **Automation.** Use `t3-workflows` on request. T3 owns orchestration and model selection. This catalog ships authoring guidance. Workflow definitions stay editable on the target server.
 
 ## Updating
 
@@ -14,4 +16,6 @@ The `pr` skill drafts a description. A draft request leaves the remote PR untouc
 
 Review the original patches in the workflow artifact before merging. The updater merges clean edits to existing Markdown files. A draft flags conflicts, changes to folded sources, and other files that need a manual decision. Merging accepts the proposed revisions as the next baseline, including changes you chose to skip. Keep the upstream [license notices](LICENSES) and [PR credits](skills/pr/CREDITS.md).
 
-Run `python3 check.py` with PyYAML installed. The check compares the catalog with its sources, validates invocation settings, and checks local references. To test a Home Manager installation, pass its skill directory as the first argument.
+The [workflow API reference](skills/t3-workflows/references/api.md) comes from T3 Code v0.1.16, with its skill frontmatter removed. Review upstream changes against the installed server before updating this reference. The updater keeps those changes separate from the local entry point.
+
+Run `python3 check.py` and `python3 -m unittest` with PyYAML installed. The check compares the catalog with its sources, validates invocation settings, and checks local references. To test a Home Manager installation, pass its skill directory as the first argument.

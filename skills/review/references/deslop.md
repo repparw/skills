@@ -1,9 +1,3 @@
----
-name: deslop
-description: "Only on explicit request. Clean up the current diff without changing behavior."
-disable-model-invocation: true
----
-
 # Clean up a diff
 
 Use only for an explicit cleanup request. Determine the intended base and scope first. Separate this task's edits from existing work, including uncommitted changes.

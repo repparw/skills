@@ -1,6 +1,6 @@
 ---
 name: control-ui
-description: "Reproduce or verify a requested UI interaction with the available browser or project test tools."
+description: "Reproduce a UI interaction, verify its outcome, or turn a stable flow into a Playwright regression test."
 ---
 
 # Verify a user interface
@@ -9,7 +9,7 @@ Use when asked to reproduce, inspect, or verify a UI interaction. Respect the us
 
 ## Choose the target
 
-- For shared browser work in T3, follow the current host's preview instructions. Check `preview_status` first. Open a tab only when needed. Leave user-owned tabs alone.
+- For shared browser work in T3, follow the current host's preview instructions. Check `preview_status` first. Use `preview_open` when no tab can be automated. Prefer `preview_snapshot` and fresh element references. Leave user-owned tabs alone.
 - For local automated verification, prefer the project's own verification skill or existing browser tests when the host allows them. Check the app's actual launch command, build and readiness signal.
 - For Electron, use a supported test launch or a disposable profile. If debugging is required, bind to loopback and isolate the test instance. Avoid attaching to a personal profile.
 
@@ -24,3 +24,11 @@ Select the page by its URL and a stable landmark, role, or app-specific attribut
 5. Repeat under the same conditions after the change. Report the observed difference and any untested cases.
 
 Avoid exposing personal data in screenshots, traces or output. Close only tabs and processes created for this check, subject to the host's instructions. Preserve requested evidence.
+
+## Graduate a stable flow to a regression test
+
+When the expected behavior is settled and tests are in scope, turn the smallest useful interaction into a test in the project's existing browser suite. Prefer Playwright where the project uses it. During exploration, keep a short reproduction and defer unstable assertions.
+
+Start with an isolated fixture and the suite's normal authentication setup. Replace recorded coordinates and delays with roles, accessible names and assertions that wait for visible state. For a saved preference, change it, reload the page, and assert that the control retained its value. Discard incidental clicks, session tokens and personal test data.
+
+Run the focused test against the broken and fixed behavior when feasible. Confirm the failure is the missing outcome, then repeat from clean state. Use the existing test command for future regression checks. Report the test path, command and any remaining manual observations. A verification-only request gets the reproducer without repository edits.

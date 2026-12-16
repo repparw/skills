@@ -85,6 +85,8 @@ def update(root, name, source, remote, report):
             local = root / "skills" / skill / path.removeprefix(prefix)
             if not direct:
                 result = "folded into a local adaptation"
+            elif skill in source.get("reviewOnly", []):
+                result = "review upstream reference separately"
             elif not local.resolve().is_relative_to((root / "skills" / skill).resolve()):
                 result = "outside skill directory"
             else:
