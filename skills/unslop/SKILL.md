@@ -1,39 +1,24 @@
 ---
 name: unslop
-description: "Edit substantial prose, issue reports and PR descriptions for clarity. Preserve code, commands and quotations."
+description: "Write or edit human-facing technical docs, operator procedures, PR descriptions and issue reports for clarity. Use writing-for-agents for agent instructions."
 ---
 
-# Unslop
+# Write for the reader
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+Identify who will read this and what they need to do or decide. Follow the repository's documentation policy and required templates. Preserve the author's meaning, voice and degree of certainty. Leave code, commands, identifiers and direct quotations intact when editing prose.
 
-Preserve code, commands, identifiers, and literal quotations. Preserve the degree of uncertainty in the evidence.
+## Choose the structure
 
-- No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
-- No vague attributions ("experts believe"). Name the source or delete.
-- No AI vocabulary: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.
-- Say "is" or "has", not "serves as", "stands as", "boasts", "features".
-- No "not just X, but Y". State the point.
-- Don't force ideas into threes.
-- One name per thing. Repeat it.
-- No "from X to Y" unless X and Y sit on a real scale.
-- No em dashes, en dashes, or hyphens used as dashes, and no parentheses in their place. Use a period or a comma.
-- A colon goes before a list or an example, never mid-sentence as a connector.
-- Don't bold every proper noun or acronym.
-- No bold label and colon that restates its line ("**Performance:** Performance improved..."). A bold lead-in that ends in a period and adds new detail is fine.
-- Sentence case headings.
-- No decorative emojis.
-- Straight quotes.
-- No chatbot phrases ("I hope this helps!", "Let me know if...").
-- No praise or agreement openers. Respond directly.
-- Cut filler. "In order to" becomes "to". Delete "it is important to note that".
-- Describe the source of uncertainty directly.
-- No generic conclusions. State specific plans or facts.
-- No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Use the concrete word.
-- Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs.
-- One idea per sentence. Split a sentence the reader has to reread.
-- Active voice. Name the actor unless it is unknown or doesn't matter.
-- Cut adverbs or use a stronger verb. Give the number.
-- Use the plain word: "use", not "utilize" or "leverage".
-- No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
-- Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
+- For a procedure, put prerequisites and warnings before the affected action. Give commands in execution order, the expected result and a recovery path for meaningful failures.
+- For a tutorial, give the learner a concrete goal and a visible checkpoint after each stage.
+- For reference, mirror the interface readers look up. Check defaults and examples against current source or command help.
+- For a decision or explanation, lead with the choice, the constraint that drove it and the tradeoff. Link to evidence and give a condition for revisiting it.
+- For a PR or issue, state the user-visible problem, the smallest reproducer or before-and-after evidence, and what remains unverified.
+
+## Edit the prose
+
+Name the actor, action and observable result. Replace claims like "improves reliability" with what failed and how the change prevents it. Keep uncertainties visible and distinguish observations from predictions.
+
+Cut generic introductions, praise, repeated summaries, filler, invented jargon and unsupported comparisons. Use one name for each thing. Split sentences that hide conditions or make the reader backtrack. Keep the qualification beside the claim it limits.
+
+Read the result once as someone unfamiliar with the change. Check that links resolve, a procedure names the correct starting state, and every consequential claim has support. Flag stale commands separately when only prose edits were requested.

@@ -9,47 +9,59 @@
       "writing-for-agents": "skills/productivity/writing-for-agents"
     }
   },
-  "cursor/plugins": {
-    "revision": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
-    "license": "LICENSES/cursor-team-kit.txt",
-    "paths": {
-      "control-ui": "cursor-team-kit/skills/control-ui"
-    }
-  },
   "chhoumann/t3-pstack": {
-    "revision": "59047b70c1073f0d314e59bcce02560215312130",
+    "revision": "ba7ac3405502b2c621c345db51b3950fa10c064e",
     "license": "LICENSES/t3-pstack.txt",
     "base": "plugins/pstack/skills",
     "paths": {
+      "architect": "architect",
       "benchmark-checklist": "benchmark-checklist",
       "bro": "bro",
-      "create-verification-skill": "create-verification-skill",
-      "deslop": "deslop",
-      "maintain-verification-skill": "maintain-verification-skill",
-      "poteto-mode": "poteto-mode",
+      "codify": "correct",
+      "control-ui": "control-ui",
       "recall": "recall",
+      "review": "interrogate",
+      "show-me-your-work": "show-me-your-work",
       "tdd": "tdd",
-      "technical-writing": "technical-writing",
       "typescript-best-practices": "typescript-best-practices",
       "unslop": "unslop"
     },
     "additional": {
+      "architect": [
+        "arena",
+        "principle-exhaust-the-design-space"
+      ],
+      "codify": [
+        "create-verification-skill",
+        "maintain-verification-skill",
+        "principle-encode-lessons-in-structure"
+      ],
       "recall": [
         "ketchup"
       ],
-      "poteto-mode": [
-        "principle-attack-the-premise",
-        "principle-explain-the-number",
-        "principle-fix-root-causes",
-        "principle-model-the-domain",
-        "principle-prove-it-works",
-        "principle-sequence-verifiable-units",
-        "principle-test-behavior-not-implementation",
-        "principle-type-system-discipline"
+      "review": [
+        "blast-radius",
+        "deslop",
+        "thermos",
+        "thermo-nuclear-review"
+      ],
+      "unslop": [
+        "technical-writing"
       ]
     },
     "licenseOverrides": {
+      "control-ui": "LICENSES/cursor-team-kit.txt",
       "deslop": "LICENSES/cursor-team-kit.txt"
     }
+  },
+  "pingdotgg/t3code": {
+    "revision": "64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff",
+    "license": "LICENSES/t3code.txt",
+    "paths": {
+      "t3-workflows": "skills/t3-workflows"
+    },
+    "reviewOnly": [
+      "t3-workflows"
+    ]
   }
 }

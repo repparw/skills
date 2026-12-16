@@ -24,8 +24,8 @@ class UpstreamReview(unittest.TestCase):
         self.source = "chhoumann/t3-pstack"
         self.sources = json.loads((ROOT / "upstream.json").read_text())
         self.base = self.upstream / self.sources[self.source]["base"]
-        self.local = self.root / "skills/technical-writing/SKILL.md"
-        self.doc = self.base / "technical-writing/SKILL.md"
+        self.local = self.root / "skills/unslop/SKILL.md"
+        self.doc = self.base / "unslop/SKILL.md"
         self.doc.parent.mkdir(parents=True)
         body = self.local.read_text() + "\n" + "context\n" * 6
         self.doc.write_text(body + "original line\n" + "context\n" * 6)
@@ -81,6 +81,33 @@ class UpstreamReview(unittest.TestCase):
         self.assertEqual(original, self.local.read_bytes())
         self.assertFalse(self.local.with_name("new.sh").exists())
         self.assertIn("never run this", (self.out / "chhoumann-t3-pstack.patch").read_text())
+
+    def test_folded_playbooks_and_workflow_reference_stay_manual(self):
+        files = {
+            "plugins/pstack/skills/deslop/SKILL.md": "review",
+            "plugins/pstack/skills/technical-writing/SKILL.md": "unslop",
+            "skills/t3-workflows/SKILL.md": "t3-workflows",
+        }
+        for upstream, name in files.items():
+            doc = self.upstream / upstream
+            doc.parent.mkdir(parents=True)
+            doc.write_bytes((self.root / "skills" / name / "SKILL.md").read_bytes())
+        baseline = self.commit()
+        for source in self.sources.values():
+            source["revision"] = baseline
+        self.manifest.write_text(json.dumps(self.sources))
+        for upstream in files:
+            doc = self.upstream / upstream
+            doc.write_text(doc.read_text() + "\nClean upstream addition.\n")
+        self.commit()
+        report = self.propose()
+        self.assertFalse(report["applied"])
+        self.assertEqual(len(report["manual"]), len(files))
+        for upstream, name in files.items():
+            self.assertTrue(any(item.startswith(f"{name} ← '{upstream}'")
+                                for item in report["manual"]))
+            self.assertNotIn("Clean upstream addition.",
+                             (self.root / "skills" / name / "SKILL.md").read_text())
 
     def test_broken_reference_keeps_valid_catalog(self):
         original = self.local.read_bytes()
