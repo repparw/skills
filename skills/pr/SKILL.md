@@ -1,13 +1,13 @@
 ---
 name: pr
-description: "Draft or revise a pull request body using the repository template and evidence. No publishing or review actions."
+description: "Open a PR, including upstream or cross-repository pull requests, or draft or revise a PR description."
 ---
 
-# Draft a pull request
+# Prepare or open a pull request
 
-Use when writing a PR description. A request for a draft authorizes text preparation only. Keep creation, publication, updates, monitoring and merging separate.
+For a request to draft or revise text, return the body and stop. Publish only when asked to open or update a PR. Open a draft PR only when the user asks for one.
 
-Read the original goal, the diff against the actual base, the verification results and the repository's PR template. Preserve required sections and existing human context. If there is no template, use the following structure.
+Read the original goal, the diff against the actual base, the verification results and the repository's PR template. Preserve required sections and existing human context. Keep the body short. Check examples, links and attachments for private data. Preserve literal commands and quotes. If there is no template, use the following three sections.
 
 ## Why
 
@@ -21,4 +21,10 @@ Give the smallest convincing before and after. Use the reproducer and observed o
 
 Identify affected callers or systems, compatibility concerns and whether the change can be reversed. Give the recovery step when it matters. Skip empty sections if the repository allows it.
 
-Check for private data in examples, links and attachments. Keep the body short. Preserve literal commands and quotes when editing prose.
+## After opening a PR
+
+Return the full PR URL. In T3 Code, a delegated child reports the URL, head SHA and check and review state to its parent and stops.
+
+In the top-level T3 thread, watch each new non-draft PR unless the user opts out. Include PRs opened by children and PRs from forks. After the last push, call `watch_pull_request` with the full URL and `until: "checks"` for each PR before ending the turn. Preserve any longer watch already requested. If T3 cannot start a watch, report which PR is unwatched.
+
+Watching checks alone grants no permission to merge, address reviews or push further changes.

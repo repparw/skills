@@ -7,7 +7,7 @@ I use these skills in T3 Code with Codex, OpenCode and Antigravity. [My Nix conf
 - **Design and review.** Use `architect` to compare designs and prototype a disputed assumption. Use `review` for standard, adversarial or council review. Ask for cleanup explicitly to use its deslop playbook.
 - **Verification.** Use `diagnosing-bugs`, `tdd`, `control-ui`, `benchmark-checklist` or `typescript-best-practices` for focused work. Use `codify` to enforce an invariant or create or update a project verification skill.
 - **Continuity.** Use `recall` to catch up, `show-me-your-work` for a local decision trail and `retro` to find recurring friction.
-- **Writing.** Use `pr` to draft a PR body, `unslop` for human-facing technical prose, `writing-for-agents` for agent instructions and `bro` for a plain-language restatement.
+- **Writing.** Use `pr` to draft a PR body or open a PR and watch checks in T3, `unslop` for human-facing technical prose, `writing-for-agents` for agent instructions and `bro` for a plain-language restatement.
 - **Automation.** Use `t3-workflows` on request. T3 owns orchestration and model selection. This catalog ships authoring guidance. Workflow definitions stay editable on the target server.
 
 ## Updating
