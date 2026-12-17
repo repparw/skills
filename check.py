@@ -18,7 +18,7 @@ for source in sources.values():
     for license_path in [source["license"], *source.get("licenseOverrides", {}).values()]:
         assert (repo / license_path).is_file(), license_path
 
-explicit = {"bro", "recall", "retro", "show-me-your-work", "tdd"}
+explicit = {"bro", "retro", "show-me-your-work", "tdd"}
 actual = {p.name for p in root.iterdir() if p.is_dir()}
 assert actual == expected, actual ^ expected
 assert explicit <= actual, explicit - actual
