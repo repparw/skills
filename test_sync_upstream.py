@@ -68,23 +68,27 @@ class UpstreamReview(unittest.TestCase):
         self.assertEqual(json.loads(self.manifest.read_text())[self.source]["revision"], new)
         self.assertFalse(self.propose()["sources"])
 
-    def test_ketchup_and_recall_update_independently(self):
-        names = ("ketchup", "recall")
-        for name in names:
-            doc = self.base / name / "SKILL.md"
+    def test_ketchup_updates_directly_but_recall_needs_review(self):
+        local = self.root / "skills/ketchup"
+        entry = local / "SKILL.md"
+        playbook = local / "references/recall.md"
+        original = playbook.read_bytes()
+        ketchup = self.base / "ketchup/SKILL.md"
+        recall = self.base / "recall/SKILL.md"
+        for doc in (ketchup, recall):
             doc.parent.mkdir()
-            shutil.copy(self.root / "skills" / name / "SKILL.md", doc)
+        shutil.copy(entry, ketchup)
+        shutil.copy(playbook, recall)
         self.sources[self.source]["revision"] = self.commit()
         self.manifest.write_text(json.dumps(self.sources))
-        for name in names:
-            doc = self.base / name / "SKILL.md"
-            doc.write_text(doc.read_text() + f"\nUpdate for {name}.\n")
+        for doc in (ketchup, recall):
+            doc.write_text(doc.read_text() + f"\nUpdate for {doc.parent.name}.\n")
         self.commit()
         report = self.propose()
-        self.assertFalse(report["manual"])
-        for name in names:
-            self.assertEqual((self.root / "skills" / name / "SKILL.md").read_bytes(),
-                             (self.base / name / "SKILL.md").read_bytes())
+        self.assertEqual(entry.read_bytes(), ketchup.read_bytes())
+        self.assertEqual(playbook.read_bytes(), original)
+        self.assertEqual(len(report["manual"]), 1)
+        self.assertIn("ketchup ← 'plugins/pstack/skills/recall/SKILL.md'", report["manual"][0])
 
     def test_conflicts_folded_sources_and_new_files_need_review(self):
         original = self.local.read_bytes()

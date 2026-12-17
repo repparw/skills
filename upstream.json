@@ -20,7 +20,6 @@
       "codify": "correct",
       "control-ui": "control-ui",
       "ketchup": "ketchup",
-      "recall": "recall",
       "review": "interrogate",
       "show-me-your-work": "show-me-your-work",
       "tdd": "tdd",
@@ -36,6 +35,9 @@
         "create-verification-skill",
         "maintain-verification-skill",
         "principle-encode-lessons-in-structure"
+      ],
+      "ketchup": [
+        "recall"
       ],
       "review": [
         "blast-radius",
