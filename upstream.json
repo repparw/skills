@@ -19,6 +19,7 @@
       "bro": "bro",
       "codify": "correct",
       "control-ui": "control-ui",
+      "ketchup": "ketchup",
       "recall": "recall",
       "review": "interrogate",
       "show-me-your-work": "show-me-your-work",
@@ -35,9 +36,6 @@
         "create-verification-skill",
         "maintain-verification-skill",
         "principle-encode-lessons-in-structure"
-      ],
-      "recall": [
-        "ketchup"
       ],
       "review": [
         "blast-radius",

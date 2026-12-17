@@ -30,7 +30,7 @@ class UpstreamReview(unittest.TestCase):
         body = self.local.read_text() + "\n" + "context\n" * 6
         self.doc.write_text(body + "original line\n" + "context\n" * 6)
         self.local.write_text(body + "local line\n" + "context\n" * 6)
-        self.extra = self.base / "ketchup/SKILL.md"
+        self.extra = self.base / "arena/SKILL.md"
         self.extra.parent.mkdir()
         self.extra.write_text("original\n")
         self.old = self.commit()
@@ -67,6 +67,24 @@ class UpstreamReview(unittest.TestCase):
         self.assertEqual(len(report["sources"]), 1)
         self.assertEqual(json.loads(self.manifest.read_text())[self.source]["revision"], new)
         self.assertFalse(self.propose()["sources"])
+
+    def test_ketchup_and_recall_update_independently(self):
+        names = ("ketchup", "recall")
+        for name in names:
+            doc = self.base / name / "SKILL.md"
+            doc.parent.mkdir()
+            shutil.copy(self.root / "skills" / name / "SKILL.md", doc)
+        self.sources[self.source]["revision"] = self.commit()
+        self.manifest.write_text(json.dumps(self.sources))
+        for name in names:
+            doc = self.base / name / "SKILL.md"
+            doc.write_text(doc.read_text() + f"\nUpdate for {name}.\n")
+        self.commit()
+        report = self.propose()
+        self.assertFalse(report["manual"])
+        for name in names:
+            self.assertEqual((self.root / "skills" / name / "SKILL.md").read_bytes(),
+                             (self.base / name / "SKILL.md").read_bytes())
 
     def test_conflicts_folded_sources_and_new_files_need_review(self):
         original = self.local.read_bytes()
