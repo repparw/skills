@@ -9,7 +9,7 @@ The [base instructions](instructions/base.md) apply across projects. Codex and O
 - **Design and review.** Use `architect` to compare designs and prototype a disputed assumption. Use `review` for standard, adversarial or council review. Ask for cleanup explicitly to use its deslop playbook.
 - **Verification.** Use `diagnosing-bugs`, `tdd`, `control-ui`, `benchmark-checklist` or `typescript-best-practices` for focused work. Use `codify` to enforce an invariant or create or update a project verification skill.
 - **Continuity.** Say “status” or use `$ketchup` for a thread update. When you ask about past work, `ketchup` uses its [recall playbook](skills/ketchup/references/recall.md) to recover missing context and recommend whether to continue, rework or drop it. Use `show-me-your-work` for a local decision trail and `retro` to find recurring friction.
-- **Writing.** Use `pr` to draft a PR body, `unslop` for technical prose and work messages, `writing-for-agents` for agent instructions and `bro` for a plain-language restatement. For English, `unslop` applies [ASD-STE100](https://www.asd-ste100.org/STE_faq.html) principles by default. Ask “explain one word choice” for a separate vocabulary note.
+- **Writing.** Use `pr` to draft a PR body, `unslop` for human-facing technical prose, `writing-for-agents` for agent instructions and `bro` for a plain-language restatement.
 - **Automation.** Use `t3-workflows` on request. T3 owns orchestration and model selection. This catalog ships authoring guidance. Workflow definitions stay editable on the target server.
 
 ## Updating
