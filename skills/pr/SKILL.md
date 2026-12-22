@@ -7,7 +7,7 @@ description: "Draft or revise a pull request body using the repository template 
 
 Use when writing a PR description. A request for a draft authorizes text preparation only. Keep creation, publication, updates, monitoring and merging separate.
 
-Read the original goal, the diff against the actual base, the verification results and the repository's PR template. Preserve required sections and existing human context. If there is no template, use the following structure.
+Read the original goal, the diff against the actual base and the verification results. Check the target repository's contribution guidelines and PR template, including when submitting from a fork. Follow its requirements for scope, issue references, verification and disclosures. Preserve required sections and existing human context. If there is no template, use the following structure.
 
 ## Why
 
