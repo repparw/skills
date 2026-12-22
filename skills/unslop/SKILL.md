@@ -17,6 +17,8 @@ Identify who will read this and what they need to do or decide. Follow the repos
 
 ## Edit the prose
 
+Apply ASD-STE100 principles by default for English, keeping the tone natural rather than strictly compliant. If asked to explain vocabulary, put the word-choice note in chat, outside the deliverable.
+
 Name the actor, action and observable result. Replace claims like "improves reliability" with what failed and how the change prevents it. Keep uncertainties visible and distinguish observations from predictions.
 
 Cut generic introductions, praise, repeated summaries, filler, invented jargon and unsupported comparisons. Use one name for each thing. Split sentences that hide conditions or make the reader backtrack. Keep the qualification beside the claim it limits.
