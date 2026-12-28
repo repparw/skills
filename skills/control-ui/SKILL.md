@@ -1,11 +1,11 @@
 ---
 name: control-ui
-description: "Reproduce a UI interaction, verify its outcome, or turn a stable flow into a Playwright regression test."
+description: "Operate a desktop app in a private Linux workspace, verify a UI interaction, or turn a stable browser flow into a Playwright test."
 ---
 
 # Verify a user interface
 
-Use when asked to reproduce, inspect, or verify a UI interaction. Respect the user's browser and recording preferences. Avoid starting a browser for unrelated work.
+Respect the user's browser and recording preferences. Avoid starting a browser for unrelated work.
 
 ## Choose the target
 
@@ -14,6 +14,30 @@ Use when asked to reproduce, inspect, or verify a UI interaction. Respect the us
 - For Electron, use a supported test launch or a disposable profile. If debugging is required, bind to loopback and isolate the test instance. Avoid attaching to a personal profile.
 
 Select the page by its URL and a stable landmark, role, or app-specific attribute. If several pages match, resolve the ambiguity before interacting. Use disposable data. A request to test a form does not authorize sending it to a real recipient.
+
+## Private Linux desktop
+
+For new desktop tasks, prefer the `agent-workspace-linux` CLI when available. Apps still run as the user and can access their files and network. If the task needs an existing host window, confirm the user asked for desktop control before touching it.
+
+1. Run `agent-workspace-linux doctor` and `agent-workspace-linux workspace list`. Choose an unused ID for this task. Keep the same ID across commands.
+2. Start and inspect the workspace. Replace `PROGRAM` and its arguments with the app command. The Nix package defaults to KWin. Use `--session x11` on start when X11 is needed.
+
+   ```sh
+   id="ui-$(date +%s)-$$"
+   agent-workspace-linux workspace start --id "$id" --ack-hidden-workspace
+   agent-workspace-linux workspace launch --id "$id" --wait-window -- PROGRAM
+   agent-workspace-linux workspace windows --id "$id"
+   ```
+
+3. Match the app and window title in that list. A single-instance app can redirect to the host. If the window is missing, stop before sending input. Use a disposable profile if supported.
+4. Set `win` to the returned window ID. Inspect the screenshot before choosing an action. Use window-relative coordinates for `click-window` and `type-window` for text. Refresh the screenshot after changes and reacquire the ID if the window changes.
+
+   ```sh
+   path="$(mktemp -d)/window.png"
+   agent-workspace-linux workspace screenshot-window --id "$id" --window "$win" --output "$path"
+   ```
+
+5. Unless asked to keep the app running, stop only the workspace you created with `agent-workspace-linux workspace stop --id "$id"`. This closes its apps. Preserve requested artifacts first.
 
 ## Run the interaction
 
