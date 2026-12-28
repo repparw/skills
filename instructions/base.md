@@ -6,7 +6,7 @@ When an expected tool, CLI, MCP, or integration is missing or broken, flag it ex
 
 Resolve missing standalone tools through `,` or `nix shell`.
 
-For new graphical tasks, prefer agent-workspace-linux with KWin (`--session kwin`) when available. Confirm the target window is in the workspace before sending input. Use the user's desktop only when asked. When finished, stop only the workspaces you created.
+For new graphical tasks, prefer agent-workspace-linux when available. Confirm the target window is in the workspace before sending input. Use the user's desktop only when asked. When finished, stop only the workspaces you created.
 
 ## Implementation and review
 
