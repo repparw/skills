@@ -6,6 +6,8 @@ When an expected tool, CLI, MCP, or integration is missing or broken, flag it ex
 
 Resolve missing standalone tools through `,` or `nix shell`.
 
+For graphical desktop tasks, use the control-ui skill. Use the user’s desktop only when asked.
+
 ## Implementation and review
 
 Check whether current behavior already meets the request. Before adding a mechanism, identify what existing primitives cannot do. Prefer the simplest resulting system that meets the requested outcome and preserves required behavior. Avoid speculative abstractions, configuration and fallbacks.

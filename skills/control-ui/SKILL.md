@@ -1,16 +1,17 @@
 ---
 name: control-ui
-description: "Reproduce a UI interaction, verify its outcome, or turn a stable flow into a Playwright regression test."
+description: "Operate a desktop app in a private Linux workspace, verify a UI interaction, or turn a stable browser flow into a Playwright test."
 ---
 
 # Verify a user interface
 
-Use when asked to reproduce, inspect, or verify a UI interaction. Respect the user's browser and recording preferences. Avoid starting a browser for unrelated work.
+Respect the user's browser and recording preferences. Avoid starting a browser for unrelated work.
 
 ## Choose the target
 
 - For shared browser work in T3, follow the current host's preview instructions. Check `preview_status` first. Use `preview_open` when no tab can be automated. Prefer `preview_snapshot` and fresh element references. Leave user-owned tabs alone.
 - For local automated verification, prefer the project's own verification skill or existing browser tests when the host allows them. Check the app's actual launch command, build and readiness signal.
+- For new Linux desktop tasks, prefer `agent-workspace-linux` when available. Apps retain access to the user's files and network. Use a dedicated workspace ID and verify the target window appeared there before sending input. Single-instance apps can redirect to the host.
 - For Electron, use a supported test launch or a disposable profile. If debugging is required, bind to loopback and isolate the test instance. Avoid attaching to a personal profile.
 
 Select the page by its URL and a stable landmark, role, or app-specific attribute. If several pages match, resolve the ambiguity before interacting. Use disposable data. A request to test a form does not authorize sending it to a real recipient.
@@ -23,7 +24,7 @@ Select the page by its URL and a stable landmark, role, or app-specific attribut
 4. On failure, inspect the narrowest useful signal. Check console errors, failed requests or layout bounds. Capture traces only when they are necessary and safe to retain.
 5. Repeat under the same conditions after the change. Report the observed difference and any untested cases.
 
-Avoid exposing personal data in screenshots, traces or output. Close only tabs and processes created for this check, subject to the host's instructions. Preserve requested evidence.
+Avoid exposing personal data in screenshots, traces or output. Preserve requested evidence first. Unless asked to keep them running, close only tabs and processes you created and stop only your own workspaces.
 
 ## Graduate a stable flow to a regression test
 
