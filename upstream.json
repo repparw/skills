@@ -63,5 +63,12 @@
     "reviewOnly": [
       "t3-workflows"
     ]
+  },
+  "janestreet/agent_skills": {
+    "revision": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+    "license": "LICENSES/janestreet.txt",
+    "paths": {
+      "socratic-tutor": "socratic-tutor"
+    }
   }
 }
