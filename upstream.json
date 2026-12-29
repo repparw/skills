@@ -70,5 +70,15 @@
     "paths": {
       "socratic-tutor": "socratic-tutor"
     }
+  },
+  "rileycx/better-microcopy": {
+    "revision": "f9b2acd00367720aee73ebc77cc2619f1fd75f0e",
+    "license": "LICENSES/better-microcopy.txt",
+    "paths": {},
+    "additional": {
+      "unslop": [
+        "skills/better-microcopy"
+      ]
+    }
   }
 }

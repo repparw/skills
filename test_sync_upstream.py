@@ -110,6 +110,7 @@ class UpstreamReview(unittest.TestCase):
         files = {
             "plugins/pstack/skills/deslop/SKILL.md": "review",
             "plugins/pstack/skills/technical-writing/SKILL.md": "unslop",
+            "skills/better-microcopy/SKILL.md": "unslop",
             "skills/t3-workflows/SKILL.md": "t3-workflows",
         }
         for upstream, name in files.items():

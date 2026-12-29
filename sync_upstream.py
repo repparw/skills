@@ -62,7 +62,8 @@ def update(root, name, source, remote, report):
         paths = {}
         for skill, path in source["paths"].items():
             paths[str(Path(base) / path) + "/"] = (skill, True)
-            for extra in source.get("additional", {}).get(skill, []):
+        for skill, extras in source.get("additional", {}).items():
+            for extra in extras:
                 paths[str(Path(base) / extra) + "/"] = (skill, False)
 
         roots = {
