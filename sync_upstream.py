@@ -65,7 +65,11 @@ def update(root, name, source, remote, report):
             for extra in source.get("additional", {}).get(skill, []):
                 paths[str(Path(base) / extra) + "/"] = (skill, False)
 
-        roots = {prefix.partition("skills/")[0] + "skills/" for prefix in paths}
+        roots = {
+            (prefix.partition("skills/")[0] + "skills/") if "skills/" in prefix
+            else (f"{Path(base)}/" if base else "")
+            for prefix in paths
+        }
         for path in changes:
             if (path not in before and path.endswith("/SKILL.md")
                     and any(path.startswith(prefix) for prefix in roots)):
@@ -100,7 +104,7 @@ def prepare(root, output, remotes=None):
     output.mkdir(parents=True, exist_ok=True)
     manifest = root / "upstream.json"
     sources = json.loads(manifest.read_text())
-    report = dict(output=output, sources=[], applied=[], manual=[], new=[])
+    report = dict(output=output, sources=[], applied=[], manual=[], new=[], validated=True)
     for name, source in sources.items():
         remote = remotes[name] if remotes is not None else f"https://github.com/{name}.git"
         update(root, name, source, remote, report)
@@ -120,6 +124,7 @@ def propose(root, output, remotes=None):
             check = subprocess.run([sys.executable, root / "check.py", candidate / "skills"],
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             if check.returncode:
+                report["validated"] = False
                 (output / "validation.log").write_bytes(check.stdout)
                 report["manual"].append("Validation failed. All local files kept. See validation.log")
                 report["manual"].extend(item.split(" (")[0] for item in report["applied"])
@@ -137,8 +142,11 @@ def summary(report, run_url):
     lines = ["## Summary", ""]
     lines.extend(report["sources"] or ["No tracked skill or reference changed."])
     if report["sources"]:
+        status = ("Catalog validation passed on the proposed tree."
+                  if report.get("validated", True)
+                  else "Catalog validation failed on the proposed tree; all local files were kept. See `validation.log`.")
         lines += ["", "## Evidence", "",
-                  f"Catalog validation passed on the proposed tree. [Review the original patches]({run_url})."]
+                  f"{status} [Review the original patches]({run_url})."]
     for key, heading in [("manual", "Resolve before merging"), ("applied", "Clean merges"),
                          ("new", "New upstream skills for information only")]:
         if report[key]:

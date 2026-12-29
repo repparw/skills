@@ -32,13 +32,14 @@ jobs:
             exit 0
           fi
 
+          actor=$(gh api user --jq '.login' 2>/dev/null || printf '%s' "${REPO%/*}")
           marker='<!-- ai-review-fallback:greptileai -->'
           body=$(printf '@greptileai review\n\nCodeRabbit reached its review limit for %s.\n\n%s' "$SHA" "$marker")
           while read -r pr; do
             endpoint="repos/$REPO/issues/$pr/comments"
             existing=$(gh api --paginate "$endpoint" |
-              jq -r --arg marker "$marker" --arg owner "${REPO%/*}" \
-                '.[] | select(.user.login == $owner and (.body | contains($marker))) | .id')
+              jq -r --arg marker "$marker" --arg actor "$actor" \
+                '.[] | select(.user.login == $actor and (.body | contains($marker))) | .id')
             if [[ -n "$existing" ]]; then
               echo "Already requested a review on PR #$pr."
               continue

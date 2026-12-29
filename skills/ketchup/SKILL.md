@@ -1,6 +1,6 @@
 ---
 name: ketchup
-description: "Catch up on work when the user says “status”, “where are we?” or “where did we leave off?”, or resumes a task that depends on prior conversations. Skip specific status checks like git status or a single CI run."
+description: "Catch up on work when the user says 'status', 'where are we?' or 'where did we leave off?', or resumes a task that depends on prior conversations. Skip specific status checks like git status or a single CI run."
 ---
 
 # Ketchup

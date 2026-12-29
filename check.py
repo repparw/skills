@@ -29,6 +29,7 @@ for name in sorted(actual):
     entry = folder / "SKILL.md"
     assert list(folder.rglob("SKILL.md")) == [entry], folder
     start, header, body = entry.read_text().split("---\n", 2)
+    assert header.isascii(), entry
     meta = yaml.safe_load(header)
     assert not start and body.strip() and meta["name"] == name, entry
     assert isinstance(meta["description"], str) and meta["description"].strip(), entry
