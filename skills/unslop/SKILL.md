@@ -1,9 +1,11 @@
 ---
 name: unslop
-description: "Write or edit human-facing technical docs, operator procedures, PR descriptions and issue reports for clarity. Use writing-for-agents for agent instructions."
+description: "Write, edit or review product UI text, technical docs, operator procedures, PR descriptions and issue reports. Use writing-for-agents for agent instructions."
 ---
 
 # Write for the reader
+
+For product UI text such as button labels, dialogs and error messages, follow [Better Microcopy](references/microcopy.md). The guidance below applies to prose.
 
 Identify who will read this and what they need to do or decide. Follow the repository's documentation policy and required templates. Preserve the author's meaning, voice and degree of certainty. Leave code, commands, identifiers and direct quotations intact when editing prose.
 

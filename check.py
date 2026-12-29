@@ -13,10 +13,12 @@ for source in sources.values():
     assert re.fullmatch("[0-9a-f]{40}", source["revision"]), source
     assert not expected.intersection(source["paths"]), source
     expected.update(source["paths"])
-    assert set(source.get("additional", {})) <= source["paths"].keys(), source
     assert set(source.get("reviewOnly", [])) <= source["paths"].keys(), source
     for license_path in [source["license"], *source.get("licenseOverrides", {}).values()]:
         assert (repo / license_path).is_file(), license_path
+
+for source in sources.values():
+    assert set(source.get("additional", {})) <= expected, source
 
 explicit = {"bro", "retro", "show-me-your-work", "tdd"}
 actual = {p.name for p in root.iterdir() if p.is_dir()}
