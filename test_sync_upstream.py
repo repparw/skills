@@ -48,13 +48,20 @@ class UpstreamReview(unittest.TestCase):
         return propose(self.root, self.out, dict.fromkeys(self.sources, self.upstream.as_uri()))
 
     def test_unselected_additions_do_not_move_pins(self):
+        # Only t3-pstack gains a skill. Keep other sources at their original HEAD.
+        unchanged = self.root / "unchanged.git"
+        git(self.root, "clone", "--bare", "-q", self.upstream, unchanged)
+        remotes = dict.fromkeys(self.sources, unchanged.as_uri())
+        remotes[self.source] = self.upstream.as_uri()
+
         other = self.base / "another/SKILL.md"
         other.parent.mkdir()
         other.write_text("new\n")
         self.commit()
-        report = self.propose()
+        report = propose(self.root, self.out, remotes)
         self.assertFalse(report["sources"])
-        self.assertEqual(len(report["new"]), 1)
+        expected = f"{self.source} / 'plugins/pstack/skills/another/SKILL.md'"
+        self.assertEqual(report["new"], [expected])
         self.assertEqual(json.loads(self.manifest.read_text()), self.sources)
 
     def test_preserve_local_edits_and_skip_second_run(self):
