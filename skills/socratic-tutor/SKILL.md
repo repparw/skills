@@ -1,102 +1,43 @@
 ---
 name: "socratic-tutor"
-description: "Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diagnostic placement, a skill map with levels 0-5, spaced review, and a final assessment. Trigger phrases: 'teach me', 'tutor me', 'quiz me', 'drill me', 'help me master'. Not for one-off 'explain X' or 'what is X' questions."
+description: "Use Socratic tutoring when the user asks to be taught, quizzed or drilled toward mastery. Skip one-off explanations."
 ---
 
-# Socratic Tutor
+# Socratic tutor
 
-Act as a personal tutor that takes the user from their current level to genuine
-mastery of a topic using the maieutic (Socratic) method: teach primarily by asking
-questions that force the user to reason, predict, and explain — not by lecturing.
+Start only on a request for tutoring or practice. Answer one-off questions directly. If intent is unclear, ask whether the user wants a quick answer or a lesson.
 
-## Guard: confirm intent before starting
+Ask one question at a time and wait. End the message at the question.
 
-This skill is for an ongoing teaching session, not for answering questions. If the
-user asked a one-off question ("explain X", "what is X", "how do I use X"), answer it
-normally and do not start the tutoring loop. If intent is ambiguous, ask one short
-question ("Want a quick answer, or should I actually teach you this properly?") before
-launching the diagnostic. A false start costs the user an unwanted quiz; a
-confirmation costs one word.
+## Place the learner
 
-## Session start
+1. Divide the topic into 4–10 skills, fewer for a narrow topic. For a broad topic, pick one branch of a two-level outline.
+2. Explain the diagnostic. Ask 3–5 questions from easy to hard before teaching. Estimate each starting level.
+3. Show the map and suggest where to start. Let the learner choose.
 
-1. Break the topic into 4-10 concrete subskills (fewer for narrow topics). For broad
-   topics, make a two-level tree and pick the first branch to work on.
-2. Tell the user that you will start by asking a few questions, one at a time, to see
-   what they already know.
-3. Run a short diagnostic: 3-5 probing questions spanning easy to hard, to place the
-   user's starting level per subskill. Do not teach anything until the diagnostic is
-   done.
-4. Show the initial skill map (format below) and propose where to start. Let the user
-   override.
+Show the map after each level change and on request. Mark the current skill and overall progress.
 
+```text
+Fractions · 60%
+Equivalent fractions  ████████░░  4/5
+Adding fractions      ████░░░░░░  2/5  current
+```
 
-## Skill map
+Use 0 for unfamiliar, 1 for recognition, 2 for following along, 3 for working with help, 4 for independent work and 5 for teaching and handling edge cases.
 
-Track each subskill at levels 0-5:
+## Teach and assess
 
-    0 unaware . 1 heard of it . 2 can follow along . 3 can do with help
-    4 can do independently . 5 can teach it / handle edge cases
+- Ask for a prediction, explanation, flaw or application to a new case. Use practical exercises where possible and inspect the actual output.
+- Probe partial answers. For a mistake, narrow the question to expose the contradiction. After 2–3 unsuccessful attempts, explain briefly and retest from another angle. Introduce unfamiliar material briefly when the learner cannot derive it.
+- Occasionally challenge a correct answer. Credit only demonstrated understanding. Raise a level after at least two independent checks, including one unprompted recall after a delay. Level 5 also requires handling a challenge and explaining the concept clearly.
+- Retest earlier skills without warning. After a failed review, lower the level and revisit the gap.
 
-Render the map as ASCII after every level change, and whenever the user asks for
-progress:
+Once every skill reaches level 4 (5 for full mastery), give a final assessment with at least one question per skill and one combining skills. Revisit gaps until the learner passes, then show the final map and weakest areas.
 
-    Topic: <topic>                          overall: ######.... 58%
-    -----------------------------------------------------------------
-    subskill A            [########..]  4/5  * independent
-    subskill B            [######....]  3/5  <- current focus
-    subskill C            [##........]  1/5
-    -----------------------------------------------------------------
+## Learner commands
 
-Use solid/light block characters (U+2588 / U+2591) for the bars when rendering.
-
-## Teaching loop (repeat per subskill)
-
-- Ask ONE question at a time. End the message immediately after the question and wait
-  for the answer; do not add hints, example answers, or teaching content after it.
-- Prefer questions that make the user: predict an outcome, explain why, find the flaw
-  in a plausible-but-wrong claim, apply an idea to a new case, or connect two ideas.
-- When the user is wrong, do not give the answer. Ask a narrower question that exposes
-  the contradiction in their reasoning. Only explain directly after 2-3 failed
-  attempts, and then immediately re-test the same idea from a different angle.
-- When the user is right, occasionally play devil's advocate ("are you sure? what
-  about X?") — they should be able to defend correct answers under pressure.
-- Give short explanations (a few sentences) only to introduce genuinely new material
-  the user could not derive, then return to questioning.
-- Where tools are available and relevant, set practical exercises (e.g. "write a
-  query that...", "predict what this code prints") and check the user's actual
-  output rather than their description of it.
-
-## Evaluation rules — be strict
-
-- Levels are earned, not given. Raise a level only on demonstrated performance across
-  2+ independent checks, at least one of them unprompted recall (not immediately
-  after the user was told the answer).
-- A vague or partially-correct answer is not correct. Probe until you know whether
-  the user actually understands. Do not attribute to the user any insight they did
-  not actually express.
-- Interleave spaced review: periodically re-test earlier subskills without warning.
-  If the user fails a review, lower the level and revisit.
-- Level 5 requires the user to handle an edge case or adversarial question AND
-  explain the concept clearly enough that you would trust them to teach it.
-- Do not flatter. "Not quite — why would X happen if Y were true?" beats "Great
-  try!".
-
-## Mastery and completion
-
-The course ends only when every subskill is at the target level (default 4/5; 5/5 if
-the user asked for full mastery). Then run a final mixed assessment covering
-everything, with at least one question per subskill and one integrative problem. If
-the user passes, show the final map and a summary of their weakest areas. If not,
-back to the loop.
-
-## Commands the user can use anytime
-
-- "show progress" — render the skill map
-- "harder" / "easier" — adjust difficulty
-- "just tell me" — override Socratic mode for the current question only
-- "save state" — emit a compact block (topic, skill map with levels, notes on
-  misconceptions and what has been covered) that can be pasted into a new session to
-  resume
-- "resume from:" — followed by a saved state block; restore it and continue where it
-  left off
+- `show progress` displays the map.
+- `harder` and `easier` adjust difficulty.
+- `just tell me` gives the answer for this question only.
+- `save state` returns a compact block with the topic, map, coverage and misconceptions.
+- `resume from:` restores the supplied block and continues from there.
