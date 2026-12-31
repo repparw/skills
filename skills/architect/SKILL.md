@@ -7,7 +7,7 @@ description: "Design a module boundary, API or state model, compare competing de
 
 Trace one real caller through the current implementation. Identify who owns the data, which transitions are legal, and the costliest decision to reverse. State the observable behavior every design must preserve. Resolve questions from existing code and tests first. Ask only when a missing product decision changes the design.
 
-For a familiar change, follow local precedent and show the smallest useful interface with a caller and a failure case. Stop there if the tradeoff is clear.
+For a familiar change, follow local precedent and show the smallest useful interface with a caller and a failure case. Skip the comparison if the tradeoff is clear.
 
 ## Compare competing constraints
 
@@ -17,4 +17,4 @@ Sketch the contract, state owner and example call for each independently. If sep
 
 Compare the surviving options against the same observed failure, migration cost and likely next change. Recommend one and name the evidence that would reverse the choice. If a requested prototype or an unresolved runtime question calls for runnable evidence, use the [prototype playbook](references/prototype.md).
 
-A design request ends with the recommendation. Keep implementation and committed design records within the requested scope.
+For design alone, stop at the recommendation. Keep implementation and committed design records within the requested scope.

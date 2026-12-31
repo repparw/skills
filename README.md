@@ -20,4 +20,4 @@ Review the original patches in the workflow artifact before merging. The updater
 
 The [workflow API reference](skills/t3-workflows/references/api.md) comes from T3 Code v0.1.16, with its skill frontmatter removed. Review upstream changes against the installed server before updating this reference. The updater keeps those changes separate from the local entry point.
 
-Run `python3 check.py` and `python3 -m unittest` with PyYAML installed. The check compares the catalog with its sources, validates invocation settings, and checks local references. To test a Home Manager installation, pass its skill directory as the first argument.
+Run `python3 check.py` and `python3 -m unittest` with PyYAML installed. To check an installation's structure, invocation settings and links, run `python3 check.py ~/.agents/skills`. An older catalog can pass. From the revision Home Manager should have installed, run `diff -qr skills ~/.agents/skills` to check the contents. A match prints nothing.
