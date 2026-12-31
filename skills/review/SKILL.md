@@ -19,4 +19,6 @@ Follow the host's delegation rules. A mode alone grants no permission to start a
 
 ## Return actionable findings
 
-Lead with the highest-impact defect. For each, identify the file and line or decision, triggering conditions, user-visible consequence and evidence. Suggest the smallest correction or discriminating test. Combine duplicates and omit taste preferences. If nothing material surfaced, say so and name the residual verification gaps.
+Lead with the highest-impact defect. For each blocker, compare the trigger on base and head. Say whether the patch introduces the defect, exposes it in a new case or leaves it unchanged. Flag uncertainty. Explain how an existing defect blocks the requested behavior.
+
+Give the location, trigger, user-visible consequence, evidence and smallest fix or discriminating test. Combine duplicates and omit taste preferences. If nothing material surfaced, say so and name the residual verification gaps.
