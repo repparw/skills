@@ -1,11 +1,11 @@
 ---
 name: pr
-description: "Draft or revise a pull request body using the repository template and evidence. No publishing or review actions."
+description: "Draft or revise a pull request body using the target repository's template and evidence."
 ---
 
 # Draft a pull request
 
-Use when writing a PR description. A request for a draft authorizes text preparation only. Keep creation, publication, updates, monitoring and merging separate.
+A request for wording alone ends with the draft. Publish, update, review, monitor or merge only as authorized by the user and host rules.
 
 Read the original goal, the diff against the actual base and the verification results. Check the target repository's contribution guidelines and PR template, including when submitting from a fork. Follow its requirements for scope, issue references, verification and disclosures. Preserve required sections and existing human context. If there is no template, use the following structure.
 
