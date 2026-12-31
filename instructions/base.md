@@ -6,11 +6,11 @@ When an expected tool, CLI, MCP, or integration is missing or broken, flag it ex
 
 Resolve missing standalone tools through `,` or `nix shell`.
 
-For GUI work or desktop isolation, prefer the existing private local workspace via the control-ui skill. Use the user’s desktop only when asked. For portable builds and tests, prefer Epsilon when it has suitable capacity.
+For GUI work or desktop isolation, use control-ui and prefer the private local workspace. Use the user’s desktop only when asked.
 
-Use InstaBox only for overflow when local and Epsilon capacity is insufficient. Limit it to reproducible builds or tests of exact public commits in fresh directories. Never transfer private data or credentials, run latency benchmarks, share a worker, or add providers.
+Prefer Epsilon for portable builds and tests. Reserve InstaBox for overflow beyond local and Epsilon capacity. There, reproduce builds or tests from exact public commits in fresh directories. Exclude private data, credentials and latency benchmarks.
 
-Check `get_usage` and `list_machines` first. Reuse an existing disposable worker only after verifying $0 cost and exclusive use. Suspended workers can retain jobs. If unsure, skip InstaBox. Never create, reconfigure or delete machines. Report the revision, commands, results and relevant artifacts. Suspend only your allocated worker, even on failure.
+Check `get_usage` and `list_machines` first. Verify $0 cost and exclusive use before reusing a disposable worker. Suspended workers can retain jobs. Never add providers or create, reconfigure or delete machines. Suspend only your worker, even on failure. Report revision, commands, results and artifacts.
 
 ## Implementation and review
 
